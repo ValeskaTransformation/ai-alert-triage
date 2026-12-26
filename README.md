@@ -29,12 +29,4 @@ Run on Windows, CPU only.
 Small, synthetic alert set; one prompt; one model. Agreement with me is not the
 same as accuracy. All data is fictional.
 
-12/25/2026  04:00 PM    <DIR>          .
-12/25/2026  02:40 PM    <DIR>          ..
-12/25/2026  02:40 PM             1,343 alerts.json
-12/25/2026  02:40 PM               216 my_calls.csv
-12/25/2026  02:40 PM               926 README.md
-12/25/2026  04:00 PM            16,745 results.csv
-12/25/2026  02:40 PM             2,027 triage.py
-               5 File(s)         21,257 bytes
-               2 Dir(s)  364,507,164,672 bytes free
+
