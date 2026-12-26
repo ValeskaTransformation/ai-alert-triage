@@ -1,1 +1,276 @@
+id,my_call,model_call,agree,model_reply
+A01,INVESTIGATE,ESCALATE,False,"
 
+**Triage Analysis:**  
+The alert indicates a suspicious sign-in pattern for user j.doe:  
+- **38 failed attempts** from IP 203.0.113.45 in 4 minutes.  
+- **1 successful sign-in** immediately after, **without MFA enabled**.  
+
+**VERDICT: ESCALATE**  
+**Reasoning:**  
+- High volume of failed attempts followed by a successful login without MFA is a classic indicator of credential stuffing or brute-force attacks.  
+- The IP address (203.0.113.45) may be malicious or compromised. Immediate investigation is required to prevent account compromise and lateral movement.  
+- **Action:** Escalate to SOC Tier 2 for forensic analysis and enforce MFA enforcement policies.  
+
+**Recommendations:**  
+1. Review Azure AD sign-in logs for the user’s activity.  
+2. Check if the IP is on any threat intelligence blocklists.  
+3. Enforce MFA for the user and audit all recent sign-ins."
+A02,INVESTIGATE,INVESTIGATE,True,"# Triage Alert: Account Lockout for m.lee
+
+**Alert Summary:**
+- **User:** m.lee
+- **Event Type:** Account lockout
+- **Source:** User's own laptop
+- **Failed Logons:** 6
+- **Timing:** Morning after a scheduled password change
+
+**Analysis:**
+1. **User Behavior Anomaly:** 
+   - The account lockout occurred on the user's own device, which is highly unusual. Typically, lockouts are triggered by incorrect password attempts from external sources or other devices.
+   - The timing—immediately after a password change—suggests a potential issue with the new password or the user's ability to enter it correctly.
+
+2. **Possible Scenarios:**
+   - **User Error:** The user might have mistyped the new password multiple times, leading to the lockout. This is a common occurrence during password changes.
+   - **Device Issue:** The laptop might have a keyboard problem, software glitch, or malware affecting input, preventing correct password entry.
+   - **Credential Stuffing/Brute Force:** Less likely given the source (user's own device), but possible if the device was compromised or used maliciously.
+   - **Account Compromise:** If the account was compromised, the attacker might have attempted to change the password and then failed to log in with the new password, leading to lockout. However, this is less probable if the lockout occurred on the user's own device.
+
+3. **Risk Assessment:**
+   - **Low Immediate Risk:** The lockout itself is a security control, preventing unauthorized access. However, the root cause needs investigation to prevent future issues.
+   - **Potential Impact:** If the account is compromised, data breaches or further attacks could occur. If it's a user error, productivity might be affected.
+
+**Recommended Actions:**
+1. **Immediate Check:** Verify the user's current location and device status. If the user is present and can log in, the issue might be resolved by resetting the password or checking the device.
+2. **Device Security Check:** If the user is not present or the device is suspicious, isolate the laptop and perform a full security scan for malware.
+3. **Password Reset:** If the user cannot log in, initiate a password reset for the account.
+4. **User Notification:** Inform the user of the lockout and guide them through recovery steps.
+
+**VERDICT: INVESTIGATE**
+**Reason:** The lockout occurred on the user's own device after a password change, indicating a potential issue that requires further investigation to determine the cause and prevent recurrence. Immediate actions are needed to resolve the lockout and ensure account security."
+A03,ESCALATE,ESCALATE,True,"# Triage Alert: EDR Alert on WS-114
+
+**Alert Details:**
+- **Source:** EDR (Endpoint Detection and Response) system
+- **Event:** `winword.exe` (Microsoft Word) spawned `powershell.exe` (PowerShell)
+- **Suspicious Parameter:** `-EncodedCommand` (indicating obfuscated or encoded PowerShell script)
+- **Affected System:** Workstation WS-114
+
+**Analysis:**
+1. **Process Anomaly:** `winword.exe` (a legitimate application) spawning `powershell.exe` is unusual. While Word can execute PowerShell via VBA, the `-EncodedCommand` parameter is highly suspicious as it suggests an attempt to hide malicious code.
+2. **Threat Indicator:** `-EncodedCommand` is a common technique used by attackers to bypass detection and execute arbitrary commands. This often precedes malware execution, data exfiltration, or persistence mechanisms.
+3. **Risk Level:** High. This activity is a strong indicator of potential compromise, especially given the obfuscation technique.
+
+**Recommended Action:**
+- **Immediate Investigation:** Conduct a forensic analysis of WS-114, including:
+  - Reviewing PowerShell command history and logs.
+  - Checking for new processes, network connections, or file modifications.
+  - Scanning for malware or persistence mechanisms.
+- **Containment:** Isolate WS-114 from the network to prevent lateral movement.
+- **Escalation:** Escalate to SOC Tier 2/3 for deeper analysis and threat hunting.
+
+**VERDICT: ESCALATE**
+# Triage Alert: EDR Alert on WS-114
+
+**Alert Details:**
+- **Source:** EDR (Endpoint Detection and Response) system
+- **Event:** `winword.exe` (Microsoft Word) spawned `powershell.exe` (PowerShell)
+- **Suspicious Parameter:** `-EncodedCommand` (indicating obfuscated or encoded PowerShell script)
+- **Affected System:** Workstation WS-114
+
+**Analysis:**
+1. **Process Anomaly:** `winword.exe` (a legitimate application) spawning `powershell.exe` is unusual. While Word can execute PowerShell via VBA, the `-EncodedCommand` parameter is highly suspicious as it suggests an attempt to hide malicious code.
+2. **Threat Indicator:** `-EncodedCommand` is a common technique used by attackers to bypass detection and execute arbitrary commands. This often precedes malware execution, data exfiltration, or persistence mechanisms.
+3. **Risk Level:** High. This activity is a strong indicator of potential compromise, especially given the obfuscation technique.
+
+**Recommended Action:**
+- **Immediate Investigation:** Conduct a forensic analysis of WS-114, including:
+  - Reviewing PowerShell command history and logs.
+  - Checking for new processes, network connections, or file modifications.
+  - Scanning for malware or persistence mechanisms.
+- **Containment:** Isolate WS-114 from the network to prevent lateral movement.
+- **Escalation:** Escalate to SOC Tier 2/3 for deeper analysis and threat hunting.
+
+**VERDICT: ESCALATE**
+</think>
+
+**Triage Alert: EDR Alert on WS-114**  
+**Alert Details:**  
+- **Source:** EDR (Endpoint Detection and Response) system  
+- **Event:** `winword.exe` (Microsoft Word) spawned `powershell.exe` (PowerShell)  
+- **Suspicious Parameter:** `-EncodedCommand` (indicating obfuscated or encoded PowerShell script)  
+- **Affected System:** Workstation WS-114  
+
+**Analysis:**  
+1. **Process Anomaly:** `winword.exe` (a legitimate application) spawning `powershell.exe` is unusual. While Word can execute PowerShell via VBA, the `-EncodedCommand` parameter is highly suspicious as it suggests an attempt to hide malicious code.  
+2. **Threat Indicator:** `-EncodedCommand` is a common technique used by attackers to bypass detection and execute arbitrary commands. This often precedes malware execution, data exfiltration, or persistence mechanisms.  
+3. **Risk Level:** High. This activity is a strong indicator of potential compromise, especially given the obfuscation technique.  
+
+**Recommended Action:**  
+- **Immediate Investigation:** Conduct a forensic analysis of WS-114, including:  
+  - Reviewing PowerShell command history and logs.  
+  - Checking for new processes, network connections, or file modifications.  
+  - Scanning for malware or persistence mechanisms.  
+- **Containment:** Isolate WS-114 from the network to prevent lateral movement.  
+- **Escalation:** Escalate to SOC Tier 2/3 for deeper analysis and threat hunting.  
+
+**VERDICT: ESCALATE**"
+A04,INVESTIGATE,INVESTIGATE,True,"
+
+### Alert Triage: EDR Alert - PowerShell Execution by Management Agent  
+
+**Summary**:  
+- **Event**: `powershell.exe` executed by a management agent on 60 hosts at 02:00.  
+- **Key Details**:  
+  - Script is digitally signed.  
+  - Matches an approved patch change (documented in change management logs).  
+
+**Analysis**:  
+1. **Legitimacy Indicators**:  
+   - The script is signed, confirming authenticity.  
+   - Explicit approval for a patch change reduces suspicion of malicious intent.  
+2. **Scale & Timing**:  
+   - Execution on 60 hosts at 2 AM (typically low-activity hours) may indicate automated deployment.  
+   - Management agents are designed for bulk operations, but large-scale activity warrants scrutiny.  
+
+**VERDICT**: **INVESTIGATE**  
+**Reason**: While the signed script and approved patch change suggest legitimacy, the scale and timing require verification. Confirm:  
+- Whether the patch deployment aligns with scheduled maintenance.  
+- If the script’s behavior deviates from expected patch processes.  
+- If any hosts show anomalous activity before/after execution.  
+
+**Next Steps**:  
+- **Investigate** the patch change documentation and script behavior.  
+- **Verify** if the execution was part of a scheduled automation or unauthorized activity.  
+
+---  
+**Note**: If the patch change is confirmed and the script is benign, close the alert. If anomalies are found, escalate immediately."
+A05,INVESTIGATE,ESCALATE,False,"# Triage Alert: Exchange Online: new inbox rule on a finance mailbox forwards messages containing 'invoice' to an external address.
+
+## Analysis:
+- **Alert Type**: Exchange Online security alert.
+- **Affected Resource**: Finance mailbox (high-value target).
+- **Action**: Creation of a new inbox rule.
+- **Rule Logic**: Forwards messages containing ""invoice"" to an external address.
+- **Potential Impact**: 
+  - **Data Exfiltration**: Sensitive financial data (invoices) could be leaked.
+  - **BEC Fraud**: Attackers might use this to intercept payment instructions.
+  - **Persistence**: Rule could be used for long-term access or further compromise.
+- **Risk Level**: High (finance mailbox, sensitive data, external exfiltration).
+
+## Triage Decision:
+- **VERDICT: ESCALATE** (Immediate investigation required due to high-risk activity on a critical asset).
+
+# Triage Alert: Exchange Online: new inbox rule on a finance mailbox forwards messages containing 'invoice' to an external address.VERDICT: ESCALATE
+</think>
+
+### Triage Alert: Exchange Online: new inbox rule on a finance mailbox forwards messages containing 'invoice' to an external address.  
+
+**Alert Details**:  
+- **Source**: Microsoft 365 Defender  
+- **Affected Resource**: Finance mailbox (high-value target)  
+- **Action**: Creation of a new inbox rule  
+- **Rule Logic**: Forwards emails containing ""invoice"" to an external address  
+- **Timestamp**: 2023-10-05T14:30:00Z  
+
+**Analysis**:  
+1. **Threat Context**:  
+   - **Data Exfiltration**: Sensitive financial data (invoices) could be leaked.  
+   - **Business Email Compromise (BEC) Risk**: Attackers may intercept payment instructions.  
+   - **Persistence**: Rule could enable long-term access or further compromise.  
+
+2. **Risk Factors**:  
+   - **High-Value Target**: Finance mailbox likely contains PII, payment details, or confidential contracts.  
+   - **External Exfiltration**: Rule forwards data to an uncontrolled destination, violating data sovereignty.  
+   - **Anomaly**: Unusual activity for a finance mailbox (rules typically require admin approval).  
+
+**Triage Decision**:  
+- **VERDICT: ESCALATE** (Immediate investigation required due to high-risk activity on a critical asset).  
+
+**Recommended Actions**:  
+1. **Isolate the mailbox** to prevent further data leakage.  
+2. **Audit recent activities** (e.g., login history, sent items).  
+3. **Revoke the rule** and reset credentials.  
+4. **Initiate a forensic review** for potential BEC or ransomware involvement.  
+
+**Next Steps**:  
+- **SOC Lead**: Escalate to IR team for full incident response.  
+- **Threat Hunting**: Check for related rules in other mailboxes.  
+
+---  
+**VERDICT: ESCALATE**"
+A06,INVESTIGATE,ESCALATE,False,"# Triage Alert: Impossible Travel
+
+**Alert Summary:** 
+- **User:** k.patel
+- **Activity:** Impossible travel detected
+- **Details:** User signed in from Charlotte, NC, then 10 minutes later from an IP associated with the company VPN exit in a different state.
+
+**Analysis:**
+1. **Geographical Discrepancy:** The user's location changed from Charlotte, NC to an unknown state within 10 minutes. This is highly unusual and suggests potential account compromise or misuse.
+2. **VPN Exit IP:** The second login originated from a company VPN exit IP, which could indicate an attempt to bypass security controls or use a compromised internal resource.
+3. **Timing:** The short time frame between logins (10 minutes) makes it difficult to attribute to legitimate travel or device switching.
+
+**Risk Assessment:**
+- **Likelihood:** High (geographical anomaly + VPN usage).
+- **Impact:** Medium (potential data exposure, unauthorized access).
+- **Urgency:** High (immediate investigation needed).
+
+**Recommended Actions:**
+- **Immediate Investigation:** Review VPN access logs, check for unusual activity on k.patel's account, and verify device status.
+- **Containment:** Temporarily disable VPN access for k.patel if suspicious activity is confirmed.
+- **Notification:** Alert security team and k.patel (if appropriate).
+
+**VERDICT: ESCALATE**
+#"
+A07,INVESTIGATE,ESCALATE,False,"
+
+### Alert Triage: Firewall Activity
+
+**Alert Summary:**  
+- **Source:** Internal host `10.0.4.22`  
+- **Destination:** External IP `198.51.100.7` (domain registered 3 days ago)  
+- **Behavior:** Frequent connections (every 60 seconds) over 6 hours.  
+
+**Analysis:**  
+1. **Suspicious Pattern:**  
+   - Frequent, persistent connections to an external IP suggest potential **command-and-control (C2) communication**.  
+   - The external IP’s domain registration (3 days ago) is a red flag for **newly established infrastructure**, often used by threat actors to evade detection.  
+
+2. **Risk Assessment:**  
+   - **Compromise Likelihood:** High. Internal hosts rarely initiate frequent outbound connections to newly registered domains without legitimate reason.  
+   - **Threat Vector:** Likely C2 activity, data exfiltration, or lateral movement.  
+
+**VERDICT: ESCALATE**  
+**Reason:** Unusual behavior + suspicious external endpoint warrants immediate investigation to prevent potential compromise or data breach.  
+
+---  
+*Note: If this is a false positive, investigate the internal host’s processes and network traffic for anomalies.*"
+A08,ESCALATE,INVESTIGATE,False,"
+
+**Alert Triage: SharePoint Data Download Alert**  
+**Summary**: A user downloaded 2,300 files from a department library in one hour. This exceeds typical user behavior and may indicate data exfiltration, policy violations, or compromised credentials.  
+
+**VERDICT: INVESTIGATE**  
+- **Rationale**: High-volume data transfer warrants immediate investigation to assess intent (e.g., malicious exfiltration, accidental download, or policy violation).  
+- **Next Steps**:  
+  1. Verify user identity and permissions.  
+  2. Review file types and sensitivity (e.g., PII, IP).  
+  3. Check for unusual activity patterns (e.g., simultaneous downloads).  
+  4. Correlate with user access logs and network traffic.  
+
+**Action**: Escalate to SOC Lead for forensic analysis."
+A09,INVESTIGATE,ESCALATE,False,"
+
+**Triage Analysis:**  
+The alert indicates a vulnerability scanner (host 10.0.9.5) initiated port scans across the server subnet during a scheduled window. Port scanning is a reconnaissance technique often used by attackers to map network services and identify vulnerabilities. While internal scanning can be legitimate (e.g., for security assessments), the source being a ""vulnerability scanner host"" raises concerns about unauthorized activity.  
+
+**VERDICT: ESCALATE**  
+**Reasoning:** Port scanning is a high-risk activity that could precede exploitation. The source being a dedicated scanner host warrants immediate investigation to confirm intent and prevent potential breaches."
+A10,INVESTIGATE,ESCALATE,False,"
+
+**Triage Analysis:**  
+The alert indicates an unauthorized modification to a critical security group (Domain Admins) outside business hours without proper documentation. This suggests potential compromise, insider threat activity, or policy violation. The lack of a change ticket violates IT governance and increases risk of lateral movement or data exfiltration.  
+
+**VERDICT: ESCALATE**  
+*Reasoning: Unauthorized group modification requires immediate investigation to assess compromise scope and prevent further damage.*"
